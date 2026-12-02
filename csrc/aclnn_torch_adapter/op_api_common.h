@@ -736,7 +736,7 @@ typedef void (*ReleaseHugeMem)(void *, bool);
     TORCH_CHECK(workspace_status == 0,                                        \
                 "call " #aclnn_api " failed, detail:", aclGetRecentErrMsg()); \
     void *workspace_addr = nullptr;                                           \
-    // Keep workspace alive until OpCommand::Run() completes.                 \
+    /* Keep workspace alive until OpCommand::Run() completes. */             \
     at::Tensor workspace_tensor;                                              \
     if (workspace_size != 0) {                                                \
       at::TensorOptions options =                                             \
